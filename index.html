@@ -3,36 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07192f">
-  <meta name="description" content="Victory Always Academy in C.B.D. Belapur — focused learning, personal guidance, English speaking and personality development for Classes 5th–12th.">
-  <meta property="og:title" content="Victory Always Academy — Learn. Improve. Achieve.">
-  <meta property="og:description" content="Focused learning. Personal guidance. Strong foundations. Bigger achievements.">
+  <meta name="theme-color" content="#7a0a14">
+  <meta name="description" content="Victory Always Academy — an immersive cinematic journey. Victory is not a destination. It's a mindset.">
+  <meta property="og:title" content="Victory Always Academy — Victory Is A Mindset">
+  <meta property="og:description" content="An immersive cinematic scroll experience for Victory Always Academy, C.B.D. Belapur.">
   <meta property="og:type" content="website">
-  <title>Victory Always Academy — Learn. Improve. Achieve.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Victory Always Academy — Victory Is A Mindset</title>
+
+  <link rel="preload" as="font" href="fonts/anton-400.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/classroom-victory.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
-  <noscript><style>.loader{display:none!important}.reveal{opacity:1!important;transform:none!important}.mobile-menu{display:none!important}</style></noscript>
+
+  <noscript>
+    <style>
+      .loader,.cursor,.section-progress,.mobile-progress{display:none!important}
+      .reveal,[data-split] span{opacity:1!important;transform:none!important}
+      .mobile-menu{display:none!important}
+    </style>
+  </noscript>
+
+  <!-- Vendored animation + 3D libraries (local, no CDN dependency) -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="loader" aria-hidden="true">
-    <div class="loader-mark">VA</div>
-    <div class="loader-name">VICTORY ALWAYS ACADEMY</div>
-    <span class="loader-line"></span>
+  <!-- ===== Ambient environment layers ===== -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-base"></div>
+    <div class="ambient-wash"></div>
+    <div class="ambient-grain"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+
+  <!-- ===== Cinematic intro (red & white "video" intro) ===== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-red"></div>
+    <div class="intro-grain"></div>
+    <div class="intro-scan"></div>
+    <div class="intro-inner">
+      <span class="intro-tag">VICTORY ALWAYS ACADEMY</span>
+      <h1 class="intro-mark" data-split="chars">VICTORY</h1>
+      <p class="intro-sub">A CREATIVE LEARNING JOURNEY IN MOTION</p>
+      <div class="intro-bar"><i></i></div>
+    </div>
+    <div class="intro-corner tl">REC ●</div>
+    <div class="intro-corner tr">00:00 / 00:08</div>
+    <div class="intro-corner bl">C.B.D. BELAPUR · NAVI MUMBAI</div>
+    <div class="intro-corner br">CLASSES 5—12</div>
   </div>
 
+  <!-- ===== Custom cursor ===== -->
   <div class="cursor" aria-hidden="true"><span></span></div>
   <div class="mobile-progress" aria-hidden="true"><i></i></div>
   <aside class="section-progress" aria-label="Page progress">
     <span class="progress-current">01</span>
     <span class="progress-rule"><i></i></span>
-    <span>10</span>
+    <span>07</span>
   </aside>
 
+  <!-- ===== Navigation ===== -->
   <header class="site-header" id="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Victory Always Academy home">
@@ -40,14 +77,14 @@
         <span class="brand-name">VICTORY ALWAYS<small>ACADEMY</small></span>
       </a>
       <div class="desktop-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#method">Method</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">Journey</a>
+        <a href="#programs" data-nav="programs">Programs</a>
+        <a href="#method" data-nav="method">Potential</a>
+        <a href="#gallery" data-nav="gallery">Wall</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </div>
-      <a class="nav-cta button magnetic" href="#enquire"><span>ENQUIRE NOW</span><b>↗</b></a>
+      <a class="nav-cta button magnetic" href="#contact"><span>ENQUIRE NOW</span><b>↗</b></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -59,10 +96,10 @@
       <p>MENU / EXPLORE</p>
       <nav aria-label="Mobile navigation">
         <a href="#home"><span>01</span>HOME</a>
-        <a href="#about"><span>02</span>ABOUT</a>
+        <a href="#about"><span>02</span>JOURNEY</a>
         <a href="#programs"><span>03</span>PROGRAMS</a>
-        <a href="#method"><span>04</span>METHOD</a>
-        <a href="#reviews"><span>05</span>REVIEWS</a>
+        <a href="#method"><span>04</span>POTENTIAL</a>
+        <a href="#gallery"><span>05</span>WALL</a>
         <a href="#contact"><span>06</span>CONTACT</a>
       </nav>
       <a class="mobile-call" href="tel:+918779003486">CALL NOW <span>↗</span></a>
@@ -70,317 +107,312 @@
   </div>
 
   <main id="main">
-    <!-- 01 / THE FIRST STEP -->
-    <section class="hero step-section" id="home" data-step="01" aria-labelledby="hero-title">
+
+    <!-- ============================================================= -->
+    <!-- 01 · HERO  —  "VICTORY IS NOT A DESTINATION. IT'S A MINDSET." -->
+    <!-- ============================================================= -->
+    <section class="hero" id="home" data-step="01" data-nav="home" aria-labelledby="hero-title">
       <div class="hero-stage">
         <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-symbol symbol-one" aria-hidden="true">∑</div>
-        <div class="hero-symbol symbol-two" aria-hidden="true">x²</div>
-        <div class="hero-symbol symbol-three" aria-hidden="true">★</div>
-        <div class="hero-symbol symbol-four" aria-hidden="true">π</div>
-        <div class="hero-ring ring-one" aria-hidden="true"></div>
-        <div class="hero-ring ring-two" aria-hidden="true"></div>
-        <div class="pencil-stroke" aria-hidden="true"></div>
+
+        <!-- orbiting red ribbons + educational graphics -->
+        <svg class="hero-ribbon ribbon-a" viewBox="0 0 1200 200" aria-hidden="true"><path d="M0 150 C 250 20, 500 200, 750 90 S 1050 160, 1200 70" /></svg>
+        <svg class="hero-ribbon ribbon-b" viewBox="0 0 1200 200" aria-hidden="true"><path d="M0 60 C 300 150, 600 10, 900 130 S 1150 50, 1200 120" /></svg>
+        <svg class="hero-ribbon ribbon-c" viewBox="0 0 1200 200" aria-hidden="true"><path d="M0 180 C 350 120, 700 200, 1000 100 S 1180 140, 1200 90" /></svg>
+
+        <div class="hero-symbol s-sigma" aria-hidden="true">∑</div>
+        <div class="hero-symbol s-x2" aria-hidden="true">x²</div>
+        <div class="hero-symbol s-star" aria-hidden="true">★</div>
+        <div class="hero-symbol s-pi" aria-hidden="true">π</div>
+        <div class="hero-symbol s-integral" aria-hidden="true">∫</div>
+        <div class="hero-symbol s-atom" aria-hidden="true">⊕</div>
+
+        <div class="hero-ring ring-a" aria-hidden="true"></div>
+        <div class="hero-ring ring-b" aria-hidden="true"></div>
+        <div class="hero-ring ring-c" aria-hidden="true"></div>
 
         <div class="hero-copy">
           <p class="eyebrow"><span></span> VICTORY ALWAYS ACADEMY</p>
-          <h1 id="hero-title"><span>YOUR SUCCESS</span><em>STARTS HERE.</em></h1>
-          <p class="hero-lede">Focused learning. Personal guidance.<br>Strong foundations. Bigger achievements.</p>
+          <h1 id="hero-title" class="hero-headline">
+            <span class="hl-line" data-split="chars">VICTORY</span>
+            <span class="hl-line" data-split="chars">IS NOT A</span>
+            <span class="hl-line" data-split="chars">DESTINATION.</span>
+            <span class="hl-line hl-accent" data-split="chars">IT'S A MINDSET.</span>
+          </h1>
+          <p class="hero-lede" data-split="words">Focused learning. Personal guidance. Strong foundations. Bigger achievements.</p>
           <div class="hero-actions">
             <a class="button button-gold magnetic" href="#programs"><span>EXPLORE PROGRAMS</span><b>→</b></a>
-            <a class="button button-ghost magnetic" href="#enquire"><span>ENQUIRE NOW</span><b>↗</b></a>
+            <a class="button button-ghost magnetic" href="#contact"><span>ENQUIRE NOW</span><b>↗</b></a>
           </div>
         </div>
 
-        <div class="hero-composition" aria-hidden="true">
-          <div class="hero-paper paper-back">
-            <span>PROGRESS / 01</span><b>Learn</b><i>Practice</i><em>Achieve</em>
-          </div>
-          <div class="hero-paper paper-front">
-            <div class="paper-kicker">THE VICTORY METHOD</div>
-            <strong>GROW WITH<br><i>EVERY STEP.</i></strong>
-            <svg viewBox="0 0 260 80" role="presentation"><path d="M4 65 C55 70,70 18,120 38 S185 58,250 10"/><path d="M232 10h18v18"/></svg>
-            <small>LEARN · IMPROVE · ACHIEVE</small>
-          </div>
-          <div class="achievement-badge"><b>4.9+</b><span>GOOGLE<br>RATING</span></div>
-          <div class="mini-note">A+<span>CONFIDENCE</span></div>
-          <div class="orbit-dot"></div>
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-ring"></div>
+          <div class="emblem-core">VA</div>
+          <div class="emblem-tag">EST. CBD BELAPUR</div>
+        </div>
+
+        <div class="hero-depth" aria-hidden="true">
+          <span class="depth-dot d1"></span>
+          <span class="depth-dot d2"></span>
+          <span class="depth-dot d3"></span>
+          <span class="depth-dot d4"></span>
         </div>
 
         <div class="hero-bottom">
-          <span>CBD BELAPUR / NAVI MUMBAI</span>
-          <a href="#about">SCROLL TO BEGIN <b>↓</b></a>
+          <span>NAVI MUMBAI · INDIA</span>
+          <a href="#about" class="scroll-cue"><span>SCROLL TO BEGIN</span><b>↓</b></a>
           <span>CLASSES 5—12</span>
         </div>
       </div>
     </section>
 
-    <!-- 02 / MORE THAN COACHING -->
-    <section class="belief step-section" id="about" data-step="02" aria-labelledby="belief-title">
-      <div class="section-index light"><span>02</span> / OUR BELIEF</div>
-      <div class="belief-heading">
-        <p class="eyebrow gold"><span></span> EDUCATION, ELEVATED</p>
-        <h2 id="belief-title">MORE THAN<br><em>JUST COACHING.</em></h2>
-        <p>We help students understand better, prepare smarter, communicate confidently, and grow beyond the classroom.</p>
-      </div>
-      <div class="belief-stack">
-        <article class="belief-card" data-cursor="VIEW">
-          <div class="card-number">01</div>
-          <div class="belief-icon" aria-hidden="true"><span>+ ×</span><span>÷ =</span></div>
-          <div><h3>ACADEMIC<br>FOUNDATION</h3><p>Build strong concepts and fundamentals.</p></div>
-          <span class="card-mark">A</span>
-        </article>
-        <article class="belief-card card-blue" data-cursor="VIEW">
-          <div class="card-number">02</div>
-          <div class="belief-icon target" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div><h3>PERSONAL<br>GUIDANCE</h3><p>Understand individual strengths and areas for improvement.</p></div>
-          <span class="card-mark">B</span>
-        </article>
-        <article class="belief-card card-gold" data-cursor="VIEW">
-          <div class="card-number">03</div>
-          <div class="belief-icon voice" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div><h3>PERSONALITY<br>DEVELOPMENT</h3><p>Build communication, confidence, and self-expression.</p></div>
-          <span class="card-mark">C</span>
-        </article>
-      </div>
-    </section>
+    <!-- ===== Transition: giant red circle expands ===== -->
+    <div class="transition-circle" aria-hidden="true"><span class="tc-letter" data-split="chars">A</span></div>
 
-    <!-- 03 / THE JOURNEY -->
-    <section class="journey step-section" id="method" data-step="03" aria-labelledby="journey-title">
+    <!-- ============================================================= -->
+    <!-- 02 · THE JOURNEY OF LEARNING  —  3D staircase + belief pillars -->
+    <!-- ============================================================= -->
+    <section class="journey" id="about" data-step="02" data-nav="about" aria-labelledby="journey-title">
       <div class="journey-stage">
-        <div class="journey-top">
-          <div class="section-index"><span>03</span> / THE JOURNEY</div>
-          <h2 id="journey-title">EVERY STUDENT<br><em>HAS A JOURNEY.</em></h2>
-          <p>Every scroll is a step forward.</p>
+        <div class="journey-head">
+          <div class="section-index light"><span>02</span> / THE JOURNEY OF LEARNING</div>
+          <h2 id="journey-title" data-split="chars">EVERY STEP<br>IS A MILESTONE.</h2>
+          <p class="journey-lede" data-split="words">We help students understand better, prepare smarter, communicate confidently, and grow beyond the classroom.</p>
         </div>
-        <div class="journey-track-wrap">
-          <div class="journey-track">
-            <article class="journey-card active">
-              <span class="journey-number">01</span><i></i><h3>LEARN</h3><p>Understand the concept.</p><b>→</b>
-            </article>
-            <article class="journey-card">
-              <span class="journey-number">02</span><i></i><h3>PRACTICE</h3><p>Apply the concept.</p><b>→</b>
-            </article>
-            <article class="journey-card">
-              <span class="journey-number">03</span><i></i><h3>IMPROVE</h3><p>Identify weaknesses.</p><b>→</b>
-            </article>
-            <article class="journey-card">
-              <span class="journey-number">04</span><i></i><h3>PERFORM</h3><p>Build confidence.</p><b>→</b>
-            </article>
-            <article class="journey-card final">
-              <span class="journey-number">05</span><i></i><h3>ACHIEVE</h3><p>Turn preparation into progress.</p><b>★</b>
-            </article>
-          </div>
-        </div>
-        <div class="journey-counter"><span class="journey-current">01</span><i><b></b></i><span>05</span></div>
-      </div>
-    </section>
 
-    <!-- 04 / PROGRAMS -->
-    <section class="programs step-section" id="programs" data-step="04" aria-labelledby="programs-title">
-      <div class="programs-intro">
-        <div class="section-index dark"><span>04</span> / CHOOSE YOUR PATH</div>
-        <h2 id="programs-title"><span>FIND YOUR</span><em>LEARNING PATH.</em></h2>
-        <p>Focused programs for each stage of the student journey.</p>
-      </div>
-
-      <div class="program-grid">
-        <article class="program-card foundation" data-cursor="VIEW">
-          <div class="program-top"><span>01</span><b>5—8</b></div>
-          <div class="program-graphic graphic-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div><small>CLASS 5–8</small><h3>Build Strong<br>Foundations</h3><p>Clear concepts and consistent learning habits.</p><a href="#enquire" aria-label="Enquire about Classes 5 to 8">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card confidence" data-cursor="VIEW">
-          <div class="program-top"><span>02</span><b>9—10</b></div>
-          <div class="program-graphic steps-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div><small>CLASS 9–10</small><h3>Prepare With<br>Confidence</h3><p>Structured preparation for steady academic progress.</p><a href="#enquire" aria-label="Enquire about Classes 9 and 10">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card board-ten" data-cursor="VIEW">
-          <div class="program-top"><span>03</span><b>10</b></div>
-          <div class="program-graphic bullseye" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div><small>CLASS 10 SPECIAL</small><h3>Focused Board<br>Preparation</h3><p>A more focused approach to an important milestone.</p><a href="#enquire" aria-label="Enquire about Class 10 special preparation">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card senior" data-cursor="VIEW">
-          <div class="program-top"><span>04</span><b>11—12</b></div>
-          <div class="program-graphic graph" aria-hidden="true"><svg viewBox="0 0 180 100"><path d="M5 92L55 65l35 7 34-42 50-22"/><path d="M158 8h16v16"/></svg></div>
-          <div><small>CLASS 11–12</small><h3>Prepare For What<br>Comes Next</h3><p>Academic clarity for the choices ahead.</p><a href="#enquire" aria-label="Enquire about Classes 11 and 12">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card board-twelve" data-cursor="VIEW">
-          <div class="program-top"><span>05</span><b>12</b></div>
-          <div class="program-graphic rings" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div><small>CLASS 12 SPECIAL</small><h3>Focused Academic<br>Preparation</h3><p>Purposeful preparation with structured support.</p><a href="#enquire" aria-label="Enquire about Class 12 special preparation">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card english" data-cursor="VIEW">
-          <div class="program-top"><span>06</span><b>ABC</b></div>
-          <div class="program-graphic speech" aria-hidden="true">“Aa”</div>
-          <div><small>ENGLISH SPEAKING</small><h3>Speak With<br>Confidence</h3><p>Find your voice and express ideas more clearly.</p><a href="#enquire" aria-label="Enquire about English speaking course">EXPLORE <span>→</span></a></div>
-        </article>
-        <article class="program-card personality" data-cursor="VIEW">
-          <div class="program-top"><span>07</span><b>YOU</b></div>
-          <div class="program-graphic sun" aria-hidden="true"><i></i></div>
-          <div><small>PERSONALITY DEVELOPMENT</small><h3>Become More<br>Confident</h3><p>Communication, presence, and self-expression beyond marks.</p><a href="#enquire" aria-label="Enquire about personality development">EXPLORE <span>→</span></a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 / WHY VICTORY ALWAYS -->
-    <section class="why step-section" data-step="05" aria-labelledby="why-title">
-      <div class="why-layout">
-        <div class="why-sticky">
-          <div class="section-index light"><span>05</span> / OUR DIFFERENCE</div>
-          <h2 id="why-title">WHY<br><em>VICTORY ALWAYS?</em></h2>
-          <div class="why-orbit" aria-hidden="true">
-            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-            <span>VA</span><i class="orbit-star">★</i><i class="orbit-dot-a"></i><i class="orbit-dot-b"></i>
-          </div>
+        <!-- 3D-inspired staircase -->
+        <div class="staircase" aria-hidden="true">
+          <div class="stair-rail"></div>
+          <div class="stair-step" data-step-no="01"><span class="stair-num">01</span><span class="stair-word">LEARN</span></div>
+          <div class="stair-step" data-step-no="02"><span class="stair-num">02</span><span class="stair-word">PRACTICE</span></div>
+          <div class="stair-step" data-step-no="03"><span class="stair-num">03</span><span class="stair-word">IMPROVE</span></div>
+          <div class="stair-step" data-step-no="04"><span class="stair-num">04</span><span class="stair-word">PERFORM</span></div>
+          <div class="stair-step" data-step-no="05"><span class="stair-num">05</span><span class="stair-word">ACHIEVE</span></div>
         </div>
-        <div class="why-features">
-          <div class="why-progress" aria-hidden="true"><i></i></div>
-          <article class="why-feature active"><span>01</span><h3>STUDENT-CENTRIC<br>LEARNING</h3><p>Support shaped around how each student learns and progresses.</p></article>
-          <article class="why-feature"><span>02</span><h3>QUALIFIED<br>GUIDANCE</h3><p>Guidance that turns questions into clearer understanding.</p></article>
-          <article class="why-feature"><span>03</span><h3>STRUCTURED<br>STUDY PLANS</h3><p>A thoughtful rhythm for learning, practice, and improvement.</p></article>
-          <article class="why-feature"><span>04</span><h3>SUPPORTIVE<br>CLASSROOMS</h3><p>An environment where students can ask, engage, and grow.</p></article>
-          <article class="why-feature"><span>05</span><h3>ENGLISH &amp;<br>COMMUNICATION</h3><p>Communication skills that support expression and confidence.</p></article>
-          <article class="why-feature"><span>06</span><h3>PERSONALITY<br>DEVELOPMENT</h3><p>Growth that reaches beyond textbooks and examinations.</p></article>
-        </div>
-      </div>
-    </section>
 
-    <!-- 06 / CLASSROOM -->
-    <section class="classroom step-section" data-step="06" aria-labelledby="classroom-title">
-      <div class="classroom-stage" data-cursor="EXPLORE">
-        <picture>
-          <source srcset="assets/classroom-victory.webp" type="image/webp">
-          <img src="assets/classroom-victory.jpg" alt="Students learning together with a teacher in a bright classroom" width="1376" height="768">
-        </picture>
-        <div class="classroom-shade"></div>
-        <div class="classroom-copy">
-          <div class="section-index light"><span>06</span> / THE CLASSROOM</div>
-          <h2 id="classroom-title">A SPACE<br><em>TO LEARN.</em></h2>
-          <p>Spacious classrooms. Supportive guidance. Focused learning.</p>
+        <!-- belief pillars -->
+        <div class="pillars">
+          <article class="pillar" data-cursor="VIEW">
+            <div class="pillar-num">01</div>
+            <div class="pillar-icon" aria-hidden="true"><span>+ ×</span><span>÷ =</span></div>
+            <h3>ACADEMIC<br>FOUNDATION</h3>
+            <p>Build strong concepts and fundamentals.</p>
+          </article>
+          <article class="pillar pillar-blue" data-cursor="VIEW">
+            <div class="pillar-num">02</div>
+            <div class="pillar-icon target" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>PERSONAL<br>GUIDANCE</h3>
+            <p>Understand individual strengths and areas for improvement.</p>
+          </article>
+          <article class="pillar pillar-gold" data-cursor="VIEW">
+            <div class="pillar-num">03</div>
+            <div class="pillar-icon voice" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>PERSONALITY<br>DEVELOPMENT</h3>
+            <p>Build communication, confidence, and self-expression.</p>
+          </article>
         </div>
-        <div class="float-label label-focus">FOCUS <span>01</span></div>
-        <div class="float-label label-guidance">GUIDANCE <span>02</span></div>
-        <div class="float-label label-growth">GROWTH <span>03</span></div>
-        <span class="photo-note">CLASSROOM EXPERIENCE / VICTORY ALWAYS</span>
-      </div>
-    </section>
 
-    <!-- 07 / REVIEWS -->
-    <section class="reviews step-section" id="reviews" data-step="07" aria-labelledby="reviews-title">
-      <div class="reviews-stage">
-        <div class="reviews-heading">
-          <div class="section-index dark"><span>07</span> / REAL WORDS</div>
-          <h2 id="reviews-title">HEAR IT FROM<br><em>THE STUDENTS.</em></h2>
-          <div class="google-rating"><strong>4.9+</strong><span><b>★★★★★</b> GOOGLE REVIEWS</span></div>
+        <div class="journey-floats" aria-hidden="true">
+          <span class="float-sym f1">∑</span>
+          <span class="float-sym f2">π</span>
+          <span class="float-sym f3">★</span>
+          <span class="float-sym f4">x²</span>
         </div>
-        <div class="review-window">
-          <div class="review-track">
-            <blockquote class="review-card" data-cursor="VIEW">
-              <span class="quote">“</span><p>Spacious classrooms, qualified staff and best study plan for every student.</p><footer><span>SB</span><cite>Sangha Balkhande<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer>
-            </blockquote>
-            <blockquote class="review-card featured" data-cursor="VIEW">
-              <span class="quote">“</span><p>Best place for children to study.</p><footer><span>SD</span><cite>Suman Dubey<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer>
-            </blockquote>
-            <blockquote class="review-card" data-cursor="VIEW">
-              <span class="quote">“</span><p>The teachers are really good and give their best to help their student.</p><footer><span>MS</span><cite>Mehjabeen Siddiqui<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer>
-            </blockquote>
-          </div>
-        </div>
-        <div class="review-drag">SCROLL TO EXPLORE <span>→</span></div>
-      </div>
-    </section>
 
-    <!-- 08 / BEYOND MARKS -->
-    <section class="beyond step-section" data-step="08" aria-labelledby="beyond-title">
-      <h2 id="beyond-title" class="sr-only">English speaking and personality development</h2>
-      <div class="split-stage">
-        <article class="split-panel speak-panel">
-          <div class="split-index">01 / COMMUNICATION</div>
-          <div class="split-icon" aria-hidden="true">“</div>
-          <h3>SPEAK<br><em>WITH CONFIDENCE.</em></h3>
-          <p>English speaking designed to help students communicate more confidently.</p>
-          <a href="#enquire">ENGLISH SPEAKING <span>↗</span></a>
-        </article>
-        <article class="split-panel grow-panel">
-          <div class="split-index">02 / SELF-EXPRESSION</div>
-          <div class="split-icon starburst" aria-hidden="true">✦</div>
-          <h3>GROW<br><em>BEYOND MARKS.</em></h3>
-          <p>Personality development focused on confidence, communication, and self-expression.</p>
-          <a href="#enquire">PERSONALITY DEVELOPMENT <span>↗</span></a>
-        </article>
-      </div>
-
-      <div class="achievement" aria-labelledby="achievement-title">
-        <div class="achievement-head">
-          <div class="section-index light"><span>08</span> / THE FOUNDATION</div>
-          <h2 id="achievement-title">PREPARATION<br><em>BUILDS CONFIDENCE.</em></h2>
-        </div>
         <div class="stat-row">
-          <div><strong data-count="5–12">5–12</strong><span>CLASSES COVERED</span></div>
-          <div><strong data-count="10th">10th</strong><span>SPECIAL PREPARATION</span></div>
-          <div><strong data-count="12th">12th</strong><span>SPECIAL PREPARATION</span></div>
-          <div><strong data-count="4.9+">4.9+<sup>★</sup></strong><span>GOOGLE RATING</span></div>
+          <div class="stat"><strong data-count="5–12">5–12</strong><span>CLASSES COVERED</span></div>
+          <div class="stat"><strong data-count="10th">10th</strong><span>SPECIAL PREPARATION</span></div>
+          <div class="stat"><strong data-count="12th">12th</strong><span>SPECIAL PREPARATION</span></div>
+          <div class="stat"><strong data-count="4.9+">4.9+<sup>★</sup></strong><span>GOOGLE RATING</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 09 / IMAGINE YOUR FUTURE -->
-    <section class="future step-section" data-step="09" aria-labelledby="future-title">
-      <div class="future-stage">
-        <div class="section-index future-index"><span>09</span> / IMAGINE YOUR FUTURE</div>
-        <div class="future-lines" id="future-title">
-          <p>MORE PREPARED.</p>
-          <p>MORE CONFIDENT.</p>
-          <p>MORE CAPABLE.</p>
-          <p>MORE READY.</p>
+    <!-- ===== Transition: flowing ribbon / letter clip ===== -->
+    <div class="transition-ribbon" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 03 · COURSES IN MOTION  —  horizontal showcase -->
+    <!-- ============================================================= -->
+    <section class="courses" id="programs" data-step="03" data-nav="programs" aria-labelledby="courses-title">
+      <div class="courses-head">
+        <div class="section-index dark"><span>03</span> / COURSES IN MOTION</div>
+        <h2 id="courses-title"><span data-split="chars">FIND YOUR</span><em data-split="chars">LEARNING PATH.</em></h2>
+        <p data-split="words">Focused programs for each stage of the student journey — moving forward, always in motion.</p>
+      </div>
+
+      <div class="courses-viewport">
+        <div class="courses-track" id="courses-track">
+          <article class="course-card c-foundation" data-cursor="VIEW">
+            <div class="course-top"><span>01</span><b>5—8</b></div>
+            <div class="course-graphic graphic-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <small>CLASS 5–8</small><h3>Build Strong<br>Foundations</h3>
+            <p>Clear concepts and consistent learning habits.</p>
+            <a href="#contact" aria-label="Enquire about Classes 5 to 8">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-confidence" data-cursor="VIEW">
+            <div class="course-top"><span>02</span><b>9—10</b></div>
+            <div class="course-graphic steps-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <small>CLASS 9–10</small><h3>Prepare With<br>Confidence</h3>
+            <p>Structured preparation for steady academic progress.</p>
+            <a href="#contact" aria-label="Enquire about Classes 9 and 10">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-board" data-cursor="VIEW">
+            <div class="course-top"><span>03</span><b>10</b></div>
+            <div class="course-graphic bullseye" aria-hidden="true"><i></i><i></i><i></i></div>
+            <small>CLASS 10 SPECIAL</small><h3>Focused Board<br>Preparation</h3>
+            <p>A more focused approach to an important milestone.</p>
+            <a href="#contact" aria-label="Enquire about Class 10 special preparation">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-senior" data-cursor="VIEW">
+            <div class="course-top"><span>04</span><b>11—12</b></div>
+            <div class="course-graphic graph" aria-hidden="true"><svg viewBox="0 0 180 100"><path d="M5 92L55 65l35 7 34-42 50-22"/><path d="M158 8h16v16"/></svg></div>
+            <small>CLASS 11–12</small><h3>Prepare For What<br>Comes Next</h3>
+            <p>Academic clarity for the choices ahead.</p>
+            <a href="#contact" aria-label="Enquire about Classes 11 and 12">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-twelve" data-cursor="VIEW">
+            <div class="course-top"><span>05</span><b>12</b></div>
+            <div class="course-graphic rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <small>CLASS 12 SPECIAL</small><h3>Focused Academic<br>Preparation</h3>
+            <p>Purposeful preparation with structured support.</p>
+            <a href="#contact" aria-label="Enquire about Class 12 special preparation">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-english" data-cursor="VIEW">
+            <div class="course-top"><span>06</span><b>ABC</b></div>
+            <div class="course-graphic speech" aria-hidden="true">“Aa”</div>
+            <small>ENGLISH SPEAKING</small><h3>Speak With<br>Confidence</h3>
+            <p>Find your voice and express ideas more clearly.</p>
+            <a href="#contact" aria-label="Enquire about English speaking course">EXPLORE <span>→</span></a>
+          </article>
+          <article class="course-card c-personality" data-cursor="VIEW">
+            <div class="course-top"><span>07</span><b>YOU</b></div>
+            <div class="course-graphic sun" aria-hidden="true"><i></i></div>
+            <small>PERSONALITY DEVELOPMENT</small><h3>Become More<br>Confident</h3>
+            <p>Communication, presence, and self-expression beyond marks.</p>
+            <a href="#contact" aria-label="Enquire about personality development">EXPLORE <span>→</span></a>
+          </article>
         </div>
-        <div class="future-finale">
-          <span>ONE DECISION CAN CHANGE THE DIRECTION.</span>
-          <h2>IT STARTS<br><em>WITH ONE STEP.</em></h2>
-          <a class="button button-gold magnetic" href="#enquire"><span>START YOUR JOURNEY</span><b>→</b></a>
-        </div>
-        <div class="future-sun" aria-hidden="true"></div>
+      </div>
+      <div class="courses-counter"><span class="courses-current">01</span><i><b></b></i><span>07</span></div>
+    </section>
+
+    <!-- ===== Transition: diagonal wipe / image zoom-through ===== -->
+    <div class="transition-wipe" aria-hidden="true">
+      <img src="assets/classroom-victory.webp" alt="" aria-hidden="true">
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- 04 · THE POWER OF POTENTIAL  —  kinetic typography -->
+    <!-- ============================================================= -->
+    <section class="potential" id="method" data-step="04" data-nav="method" aria-labelledby="potential-title">
+      <div class="potential-head">
+        <div class="section-index light"><span>04</span> / THE POWER OF POTENTIAL</div>
+        <p class="eyebrow gold" data-split="words"><span></span> FROM THOUGHTS TO TRIUMPH</p>
+      </div>
+
+      <div class="potential-words">
+        <div class="power-word" data-word="DISCOVER"><span data-split="chars">DISCOVER.</span></div>
+        <div class="power-word" data-word="LEARN"><span data-split="chars">LEARN.</span></div>
+        <div class="power-word" data-word="EVOLVE"><span data-split="chars">EVOLVE.</span></div>
+        <div class="power-word" data-word="CONQUER"><span data-split="chars">CONQUER.</span></div>
+      </div>
+
+      <h2 class="sr-only" id="potential-title">Discover. Learn. Evolve. Conquer.</h2>
+
+      <div class="potential-strip" aria-hidden="true">
+        <span>DISCOVER</span><span>LEARN</span><span>EVOLVE</span><span>CONQUER</span>
+        <span>DISCOVER</span><span>LEARN</span><span>EVOLVE</span><span>CONQUER</span>
       </div>
     </section>
 
-    <!-- 10 / TAKE THE FIRST STEP -->
-    <section class="enquire step-section" id="enquire" data-step="10" aria-labelledby="enquire-title">
-      <div class="enquire-shape shape-a" aria-hidden="true"></div>
-      <div class="enquire-shape shape-b" aria-hidden="true"></div>
-      <div class="section-index light"><span>10</span> / TAKE THE FIRST STEP</div>
-      <div class="enquire-layout">
-        <div>
-          <p class="eyebrow gold"><span></span> ADMISSIONS &amp; ENQUIRIES</p>
-          <h2 id="enquire-title">READY TO<br><em>MOVE FORWARD?</em></h2>
+    <!-- ===== Transition: torn-paper editorial ===== -->
+    <div class="transition-torn" aria-hidden="true"><span></span><span></span></div>
+
+    <!-- ============================================================= -->
+    <!-- 05 · THE VICTORY WALL  —  image collage -->
+    <!-- ============================================================= -->
+    <section class="wall" id="gallery" data-step="05" data-nav="gallery" aria-labelledby="wall-title">
+      <div class="wall-head">
+        <div class="section-index dark"><span>05</span> / THE VICTORY WALL</div>
+        <h2 id="wall-title" data-split="chars">REAL STORIES.<br>REAL VICTORIES.</h2>
+        <p data-split="words">A wall of student achievements and academy moments — each one a step toward something greater.</p>
+      </div>
+
+      <div class="wall-collage" id="wall-collage">
+        <figure class="wall-card wc-a" data-depth="0.18"><img src="assets/achievement-1.jpg" alt="Academy students celebrating an achievement" loading="lazy"><figcaption><span>MOMENT</span>01</figcaption></figure>
+        <figure class="wall-card wc-b" data-depth="0.32"><img src="assets/achievement-3.jpg" alt="Victory Always Academy learning session" loading="lazy"><figcaption><span>CLASSROOM</span>02</figcaption></figure>
+        <figure class="wall-card wc-c" data-depth="0.12"><img src="assets/achievement-2.jpg" alt="Students engaged in a study group" loading="lazy"><figcaption><span>FOCUS</span>03</figcaption></figure>
+        <figure class="wall-card wc-d" data-depth="0.42"><img src="assets/achievement-4.jpg" alt="Academy teacher guiding students" loading="lazy"><figcaption><span>GUIDANCE</span>04</figcaption></figure>
+        <figure class="wall-card wc-e" data-depth="0.22"><img src="assets/achievement-5.jpg" alt="Students working together on academic goals" loading="lazy"><figcaption><span>TEAM</span>05</figcaption></figure>
+        <figure class="wall-card wc-f" data-depth="0.5"><img src="assets/achievement-6.jpg" alt="Classroom moment at Victory Always Academy" loading="lazy"><figcaption><span>GROWTH</span>06</figcaption></figure>
+        <figure class="wall-card wc-g" data-depth="0.15"><img src="assets/achievement-7.jpg" alt="Academy students in a focused learning session" loading="lazy"><figcaption><span>PRACTICE</span>07</figcaption></figure>
+        <figure class="wall-card wc-h" data-depth="0.3"><img src="assets/classroom-victory.webp" alt="Spacious classroom at Victory Always Academy" loading="lazy"><figcaption><span>SPACE</span>08</figcaption></figure>
+
+        <blockquote class="wall-quote wq-1"><span class="quote">“</span><p>Spacious classrooms, qualified staff and best study plan for every student.</p><footer><span>SB</span><cite>Sangha Balkhande<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer></blockquote>
+        <blockquote class="wall-quote wq-2"><span class="quote">“</span><p>Best place for children to study.</p><footer><span>SD</span><cite>Suman Dubey<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer></blockquote>
+        <blockquote class="wall-quote wq-3"><span class="quote">“</span><p>The teachers are really good and give their best to help their student.</p><footer><span>MS</span><cite>Mehjabeen Siddiqui<small>GOOGLE REVIEW</small></cite><b>★★★★★</b></footer></blockquote>
+      </div>
+    </section>
+
+    <!-- ===== Transition: giant letter clip mask ===== -->
+    <div class="transition-letter" aria-hidden="true"><span data-split="chars">V</span></div>
+
+    <!-- ============================================================= -->
+    <!-- 06 · GRAND FINALE  —  "YOUR STORY. YOUR POTENTIAL. YOUR VICTORY." -->
+    <!-- ============================================================= -->
+    <section class="finale" id="finale" data-step="06" aria-labelledby="finale-title">
+      <div class="finale-stage">
+        <div class="finale-glow" aria-hidden="true"></div>
+        <div class="finale-floats" aria-hidden="true">
+          <span class="ff-sym f1">∑</span><span class="ff-sym f2">★</span><span class="ff-sym f3">π</span>
+          <span class="ff-sym f4">∫</span><span class="ff-sym f5">⊕</span><span class="ff-sym f6">x²</span>
         </div>
-        <div class="enquire-content">
-          <p>Take the first step toward stronger preparation, greater confidence, and continuous growth.</p>
-          <div class="enquire-actions">
-            <a class="button button-gold magnetic" href="tel:+918779003486"><span>ENQUIRE NOW</span><b>→</b></a>
-            <a class="call-link" href="tel:+918779003486"><small>CALL THE ACADEMY</small>087790 03486 <span>↗</span></a>
+
+        <div class="finale-copy">
+          <p class="eyebrow gold" data-split="words"><span></span> THE CONCLUSION OF THE JOURNEY</p>
+          <h2 id="finale-title" class="finale-headline">
+            <span class="fl-line" data-split="chars">YOUR STORY.</span>
+            <span class="fl-line" data-split="chars">YOUR POTENTIAL.</span>
+            <span class="fl-line fl-accent" data-split="chars">YOUR VICTORY.</span>
+          </h2>
+          <a class="button button-gold magnetic finale-cta" href="#contact"><span>BEGIN YOUR VICTORY</span><b>→</b></a>
+        </div>
+
+        <div class="finale-logo" aria-hidden="true">
+          <span class="fl-mark">VICTORY<br>ALWAYS</span>
+          <span class="fl-ring"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 07 · CONTACT FINALE  —  ivory & crimson -->
+    <!-- ============================================================= -->
+    <section class="contact" id="contact" data-step="07" data-nav="contact" aria-labelledby="contact-title">
+      <div class="contact-shape shape-a" aria-hidden="true"></div>
+      <div class="contact-shape shape-b" aria-hidden="true"></div>
+      <div class="contact-inner">
+        <div class="contact-heading">
+          <div class="section-index dark"><span>GET IN TOUCH</span></div>
+          <h2 id="contact-title" data-split="chars">LET'S<br>GET STARTED.</h2>
+        </div>
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="contact-label">VISIT US</span>
+            <h3>VICTORY ALWAYS ACADEMY</h3>
+            <address>A-1/2/26 &amp; 27, C.B.D. Belapur,<br>Sector 2, Maharashtra – 400614</address>
+            <a href="https://www.google.com/maps/search/?api=1&query=Victory+Always+Academy+C.B.D.+Belapur" target="_blank" rel="noopener">GET DIRECTIONS <span>↗</span></a>
           </div>
+          <div class="contact-call">
+            <span class="contact-label">CALL US</span>
+            <a href="tel:+918779003486">087790<br>03486</a>
+            <a class="button button-gold magnetic" href="tel:+918779003486"><span>ENQUIRE NOW</span><b>→</b></a>
+          </div>
+          <div class="contact-mark" aria-hidden="true">VA</div>
         </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-heading">
-        <div class="section-index dark"><span>GET IN TOUCH</span></div>
-        <h2 id="contact-title">LET'S<br><em>GET STARTED.</em></h2>
-      </div>
-      <div class="contact-card">
-        <div>
-          <span class="contact-label">VISIT US</span>
-          <h3>VICTORY ALWAYS ACADEMY</h3>
-          <address>A-1/2/26 &amp; 27, C.B.D. Belapur,<br>Sector 2, Maharashtra – 400614</address>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Victory+Always+Academy+C.B.D.+Belapur" target="_blank" rel="noopener">GET DIRECTIONS <span>↗</span></a>
-        </div>
-        <div class="contact-call">
-          <span class="contact-label">CALL US</span>
-          <a href="tel:+918779003486">087790<br>03486</a>
-        </div>
-        <div class="contact-mark" aria-hidden="true">VA</div>
+        <p class="contact-note" data-split="words">Take the first step toward stronger preparation, greater confidence, and continuous growth.</p>
       </div>
     </section>
   </main>
@@ -390,17 +422,17 @@
       <div class="footer-title">VICTORY<br><span>ALWAYS.</span></div>
       <div class="footer-tagline">Learn. Improve. Achieve.</div>
       <div class="footer-links">
-        <div><small>EXPLORE</small><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a></div>
-        <div><small>DISCOVER</small><a href="#method">Method</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+        <div><small>EXPLORE</small><a href="#home">Home</a><a href="#about">Journey</a><a href="#programs">Programs</a></div>
+        <div><small>DISCOVER</small><a href="#method">Potential</a><a href="#gallery">Wall</a><a href="#contact">Contact</a></div>
         <div><small>CONTACT</small><a href="tel:+918779003486">087790 03486</a><span>C.B.D. Belapur<br>Navi Mumbai</span></div>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 Victory Always Academy. All Rights Reserved.</span><a href="#home">BACK TO TOP ↑</a></div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <!-- Core experience engine -->
   <script src="script.js"></script>
+  <!-- Three.js 3D scenes (ES module) -->
+  <script type="module" src="three-scenes.js"></script>
 </body>
 </html>
